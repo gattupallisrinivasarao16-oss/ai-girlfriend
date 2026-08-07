@@ -8,7 +8,8 @@ async function reply() {
 
   document.getElementById("reply").innerHTML = "💭 AI ఆలోచిస్తోంది...";
 
-  const API_KEY = "AQ.Ab8RN6Ja2i6c9-mCZ4qOO8AjDJGahLwm4nyfqsThKe6ei1jTwg";
+  const API_KEY =
+    "AQ.Ab8RN6Ja2i6c9-mCZ4qOO8AjDJGahLwm4nyfqsThKe6ei1jTwg";
 
   try {
     const res = await fetch(
