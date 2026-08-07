@@ -1,4 +1,3 @@
-
 async function reply() {
   const msg = document.getElementById("msg").value;
 
@@ -34,6 +33,18 @@ async function reply() {
     );
 
     const data = await res.json();
+
+    if (data.error) {
+      document.getElementById("reply").innerHTML =
+        "❌ " + data.error.message;
+      return;
+    }
+
+    if (!data.candidates || !data.candidates[0]) {
+      document.getElementById("reply").innerHTML =
+        "❌ No response from Gemini API";
+      return;
+    }
 
     document.getElementById("reply").innerHTML =
       "❤️ " + data.candidates[0].content.parts[0].text;
